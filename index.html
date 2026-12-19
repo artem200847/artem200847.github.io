@@ -3,720 +3,312 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Ремонт квартир и помещений в Санкт-Петербурге</title>
-  <meta name="description" content="Косметический, капитальный и дизайнерский ремонт квартир, комнат и коммерческих помещений в Санкт-Петербурге и Ленобласти. Фиксированная смета и договор." />
+  <title>Артём Усманаев — Product Manager (AI/LLM, SaaS & Hardware)</title>
+  <meta name="description" content="Product Manager с опытом 8+ лет: запуск продуктов с нуля, внедрение ИИ и LLM, работа с B2B, софтом и электроникой. Санкт-Петербург, удалённо, English C1." />
   <style>
     :root {
-      --bg: #f6f7f9;
-      --surface: #ffffff;
-      --text: #1b2430;
-      --muted: #5f6c7b;
-      --primary: #1f4e79;
-      --primary-hover: #163a5a;
-      --accent: #e07a2f;
-      --accent-hover: #c96922;
-      --border: #e3e8ee;
-      --radius: 14px;
-      --shadow: 0 10px 30px rgba(27, 36, 48, 0.08);
+      --bg: #0b0f17;
+      --surface: #121826;
+      --surface-2: #182133;
+      --text: #eef2f7;
+      --muted: #9aa7bd;
+      --accent: #4f8cff;
+      --accent-2: #22c55e;
+      --border: rgba(255, 255, 255, 0.1);
+      --radius: 16px;
+      --max: 1120px;
     }
-
-    * {
-      box-sizing: border-box;
-      margin: 0;
-      padding: 0;
-    }
-
-    html {
-      scroll-behavior: smooth;
-    }
-
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
     body {
-      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Arial, sans-serif;
+      font-family: -apple-system, BlinkMacSystemFont, "Inter", "Segoe UI", Roboto, sans-serif;
+      background: var(--bg);
       color: var(--text);
-      background-color: var(--bg);
       line-height: 1.6;
     }
+    a { color: inherit; text-decoration: none; }
+    .container { max-width: var(--max); margin: 0 auto; padding: 0 20px; }
 
-    .container {
-      width: 100%;
-      max-width: 1140px;
-      margin: 0 auto;
-      padding: 0 20px;
-    }
-
-    /* Header */
     header {
-      position: sticky;
-      top: 0;
-      z-index: 100;
-      background: rgba(255, 255, 255, 0.94);
-      backdrop-filter: blur(8px);
+      position: sticky; top: 0; z-index: 50;
+      background: rgba(11, 15, 23, 0.85);
+      backdrop-filter: blur(12px);
       border-bottom: 1px solid var(--border);
     }
-
     .nav {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      height: 70px;
-      gap: 20px;
+      height: 68px; display: flex; align-items: center; justify-content: space-between; gap: 16px;
     }
-
-    .logo {
-      font-weight: 800;
-      font-size: 1.2rem;
-      color: var(--primary);
-      text-decoration: none;
-      letter-spacing: -0.02em;
-    }
-
-    .logo span {
-      color: var(--accent);
-    }
-
-    .nav-links {
-      display: flex;
-      gap: 24px;
-      list-style: none;
-    }
-
-    .nav-links a {
-      text-decoration: none;
-      color: var(--text);
-      font-weight: 500;
-      font-size: 0.95rem;
-      transition: color 0.2s;
-    }
-
-    .nav-links a:hover {
-      color: var(--primary);
-    }
-
-    .nav-cta {
-      display: inline-flex;
-      align-items: center;
-      gap: 14px;
-    }
-
-    .phone-link {
-      font-weight: 700;
-      color: var(--text);
-      text-decoration: none;
-      white-space: nowrap;
-    }
-
-    .menu-btn {
-      display: none;
-      background: none;
-      border: 1px solid var(--border);
-      border-radius: 8px;
-      padding: 8px 12px;
-      font-size: 1.1rem;
-      cursor: pointer;
-    }
-
-    /* Buttons */
+    .brand { font-weight: 700; letter-spacing: -0.02em; }
+    .nav-links { display: flex; gap: 22px; font-size: 0.92rem; color: var(--muted); }
+    .nav-links a:hover { color: var(--text); }
     .btn {
-      display: inline-block;
-      padding: 13px 24px;
-      border-radius: 10px;
-      font-weight: 600;
-      font-size: 0.95rem;
-      text-decoration: none;
-      border: none;
-      cursor: pointer;
-      transition: background 0.2s, transform 0.1s;
+      display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+      padding: 11px 18px; border-radius: 10px; font-weight: 600; font-size: 0.92rem;
+      border: 1px solid transparent; cursor: pointer; transition: 0.2s;
     }
+    .btn-primary { background: var(--accent); color: #fff; }
+    .btn-primary:hover { filter: brightness(1.08); }
+    .btn-ghost { border-color: var(--border); color: var(--text); background: transparent; }
+    .btn-ghost:hover { background: var(--surface); }
 
-    .btn:active {
-      transform: translateY(1px);
-    }
+    section { padding: 72px 0; border-bottom: 1px solid var(--border); }
+    h1 { font-size: clamp(2.1rem, 4.5vw, 3.3rem); line-height: 1.1; letter-spacing: -0.03em; margin-bottom: 18px; }
+    h2 { font-size: clamp(1.5rem, 3vw, 2.1rem); letter-spacing: -0.02em; margin-bottom: 12px; }
+    .lead { color: var(--muted); font-size: 1.08rem; max-width: 680px; }
 
-    .btn-primary {
-      background: var(--accent);
-      color: #fff;
+    .hero-grid { display: grid; grid-template-columns: 1.35fr 0.85fr; gap: 32px; align-items: center; padding-top: 24px; }
+    .pill {
+      display: inline-flex; align-items: center; gap: 8px;
+      padding: 6px 12px; border-radius: 999px; font-size: 0.82rem;
+      background: rgba(79, 140, 255, 0.14); color: #9ec0ff; border: 1px solid rgba(79, 140, 255, 0.3);
+      margin-bottom: 16px;
     }
-
-    .btn-primary:hover {
-      background: var(--accent-hover);
-    }
-
-    .btn-outline {
-      background: transparent;
-      color: #fff;
-      border: 1px solid rgba(255, 255, 255, 0.5);
-    }
-
-    .btn-outline:hover {
-      background: rgba(255, 255, 255, 0.12);
-    }
-
-    /* Hero */
-    .hero {
-      background: linear-gradient(135deg, #163a5a 0%, #1f4e79 60%, #2a6394 100%);
-      color: #fff;
-      padding: 80px 0;
-    }
-
-    .hero-grid {
-      display: grid;
-      grid-template-columns: 1.2fr 0.8fr;
-      gap: 40px;
-      align-items: center;
-    }
-
-    .badge {
-      display: inline-block;
-      background: rgba(255, 255, 255, 0.14);
-      padding: 6px 14px;
-      border-radius: 999px;
-      font-size: 0.85rem;
-      margin-bottom: 18px;
-    }
-
-    .hero h1 {
-      font-size: 2.6rem;
-      line-height: 1.15;
-      margin-bottom: 18px;
-      letter-spacing: -0.02em;
-    }
-
-    .hero p {
-      font-size: 1.1rem;
-      color: rgba(255, 255, 255, 0.88);
-      margin-bottom: 28px;
-      max-width: 560px;
-    }
-
-    .hero-actions {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 14px;
-      margin-bottom: 32px;
-    }
-
-    .hero-stats {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 28px;
-      border-top: 1px solid rgba(255, 255, 255, 0.18);
-      padding-top: 22px;
-    }
-
-    .stat strong {
-      display: block;
-      font-size: 1.4rem;
-    }
-
-    .stat span {
-      font-size: 0.88rem;
-      color: rgba(255, 255, 255, 0.8);
-    }
-
-    .hero-card {
-      background: var(--surface);
-      color: var(--text);
-      padding: 28px;
-      border-radius: var(--radius);
-      box-shadow: var(--shadow);
-    }
-
-    .hero-card h2 {
-      font-size: 1.35rem;
-      margin-bottom: 8px;
-    }
-
-    .hero-card p {
-      color: var(--muted);
-      font-size: 0.92rem;
-      margin-bottom: 18px;
-    }
-
-    .form-group {
-      margin-bottom: 14px;
-    }
-
-    .form-group label {
-      display: block;
-      font-size: 0.85rem;
-      font-weight: 600;
-      margin-bottom: 6px;
-    }
-
-    .form-group input,
-    .form-group select {
-      width: 100%;
-      padding: 12px 14px;
-      border: 1px solid var(--border);
-      border-radius: 10px;
-      font-size: 0.95rem;
-      font-family: inherit;
-      background: #fafbfc;
-    }
-
-    .form-group input:focus,
-    .form-group select:focus {
-      outline: none;
-      border-color: var(--primary);
-      background: #fff;
-    }
-
-    .form-note {
-      margin-top: 10px;
-      font-size: 0.78rem;
-      color: var(--muted);
-      text-align: center;
-    }
-
-    /* Sections */
-    section {
-      padding: 72px 0;
-    }
-
-    .section-head {
-      text-align: center;
-      max-width: 640px;
-      margin: 0 auto 44px;
-    }
-
-    .section-head h2 {
-      font-size: 2rem;
-      margin-bottom: 10px;
-      letter-spacing: -0.015em;
-    }
-
-    .section-head p {
-      color: var(--muted);
-    }
-
-    /* Services */
-    .grid-3 {
-      display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: 24px;
-    }
+    .cta-row { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 24px; }
 
     .card {
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: var(--radius);
-      padding: 28px;
-      box-shadow: 0 4px 16px rgba(27, 36, 48, 0.04);
-      display: flex;
-      flex-direction: column;
-      justify-content: space-between;
+      background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius); padding: 24px;
     }
+    .kpi-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; margin-top: 28px; }
+    .kpi { background: var(--surface); border: 1px solid var(--border); border-radius: 12px; padding: 16px; }
+    .kpi strong { display: block; font-size: 1.35rem; color: #fff; }
+    .kpi span { font-size: 0.84rem; color: var(--muted); }
 
-    .card h3 {
-      font-size: 1.25rem;
-      margin-bottom: 10px;
-    }
+    .grid-2 { display: grid; grid-template-columns: repeat(2, 1fr); gap: 18px; margin-top: 24px; }
+    .grid-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; margin-top: 24px; }
 
-    .price {
-      font-size: 1.35rem;
-      font-weight: 800;
-      color: var(--primary);
-      margin-bottom: 14px;
-    }
+    .role-head { display: flex; justify-content: space-between; gap: 12px; flex-wrap: wrap; margin-bottom: 10px; }
+    .role-title { font-weight: 700; font-size: 1.08rem; }
+    .role-meta { color: var(--muted); font-size: 0.88rem; }
+    ul.clean { list-style: none; display: grid; gap: 8px; color: var(--muted); font-size: 0.94rem; }
+    ul.clean li::before { content: "→ "; color: var(--accent); font-weight: 700; }
+    .impact { margin-top: 12px; padding-top: 12px; border-top: 1px dashed var(--border); font-size: 0.9rem; color: #86efac; }
 
-    .card ul {
-      list-style: none;
-      margin-bottom: 20px;
-      color: var(--muted);
-      font-size: 0.94rem;
-    }
+    .tags { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 12px; }
+    .tag { font-size: 0.82rem; padding: 5px 10px; border-radius: 8px; background: var(--surface-2); color: #cbd5e1; border: 1px solid var(--border); }
 
-    .card ul li {
-      margin-bottom: 8px;
-      padding-left: 18px;
+    .media-card { overflow: hidden; padding: 0; }
+    .media-thumb {
+      height: 220px; background: linear-gradient(135deg, #1b2a4a, #0f172a);
+      display: flex; align-items: center; justify-content: center; color: var(--muted); font-size: 0.9rem;
       position: relative;
     }
+    .media-thumb img { width: 100%; height: 100%; object-fit: cover; display: block; }
+    .media-body { padding: 18px; }
 
-    .card ul li::before {
-      content: "✓";
-      position: absolute;
-      left: 0;
-      color: var(--accent);
-      font-weight: 700;
-    }
+    footer { padding: 40px 0; color: var(--muted); font-size: 0.9rem; }
 
-    /* Steps */
-    .bg-white {
-      background: var(--surface);
-      border-top: 1px solid var(--border);
-      border-bottom: 1px solid var(--border);
-    }
-
-    .steps-grid {
-      display: grid;
-      grid-template-columns: repeat(4, 1fr);
-      gap: 20px;
-    }
-
-    .step {
-      padding: 22px;
-      border-radius: var(--radius);
-      background: var(--bg);
-      border: 1px solid var(--border);
-    }
-
-    .step-num {
-      width: 34px;
-      height: 34px;
-      border-radius: 50%;
-      background: var(--primary);
-      color: #fff;
-      font-weight: 700;
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      margin-bottom: 12px;
-    }
-
-    .step h3 {
-      font-size: 1.05rem;
-      margin-bottom: 6px;
-    }
-
-    .step p {
-      font-size: 0.9rem;
-      color: var(--muted);
-    }
-
-    /* Districts / Advantages */
-    .adv-grid {
-      display: grid;
-      grid-template-columns: repeat(2, 1fr);
-      gap: 20px;
-    }
-
-    .adv-item {
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: var(--radius);
-      padding: 22px 24px;
-    }
-
-    .adv-item h3 {
-      font-size: 1.1rem;
-      margin-bottom: 6px;
-      color: var(--primary);
-    }
-
-    .adv-item p {
-      font-size: 0.93rem;
-      color: var(--muted);
-    }
-
-    /* Footer */
-    footer {
-      background: #141c26;
-      color: #c5d0dc;
-      padding: 40px 0;
-      font-size: 0.92rem;
-    }
-
-    .footer-grid {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      flex-wrap: wrap;
-      gap: 20px;
-    }
-
-    .footer-links a {
-      color: #fff;
-      text-decoration: none;
-      margin-left: 18px;
-    }
-
-    /* Toast */
-    .toast {
-      position: fixed;
-      bottom: 24px;
-      right: 24px;
-      background: #1b2430;
-      color: #fff;
-      padding: 14px 20px;
-      border-radius: 12px;
-      box-shadow: var(--shadow);
-      opacity: 0;
-      pointer-events: none;
-      transform: translateY(12px);
-      transition: all 0.25s ease;
-      z-index: 200;
-    }
-
-    .toast.show {
-      opacity: 1;
-      transform: translateY(0);
-    }
-
-    /* Responsive */
-    @media (max-width: 960px) {
-      .hero-grid {
-        grid-template-columns: 1fr;
-      }
-      .grid-3 {
-        grid-template-columns: 1fr;
-      }
-      .steps-grid {
-        grid-template-columns: repeat(2, 1fr);
-      }
-      .adv-grid {
-        grid-template-columns: 1fr;
-      }
-      .hero h1 {
-        font-size: 2.1rem;
-      }
-    }
-
-    @media (max-width: 720px) {
-      .nav-links,
-      .phone-link {
-        display: none;
-      }
-      .menu-btn {
-        display: inline-block;
-      }
-      .nav-links.open {
-        display: flex;
-        flex-direction: column;
-        position: absolute;
-        top: 70px;
-        left: 0;
-        right: 0;
-        background: #fff;
-        padding: 18px 20px;
-        border-bottom: 1px solid var(--border);
-      }
-      .steps-grid {
-        grid-template-columns: 1fr;
-      }
+    @media (max-width: 900px) {
+      .hero-grid, .grid-2, .grid-3 { grid-template-columns: 1fr; }
+      .nav-links { display: none; }
     }
   </style>
 </head>
 <body>
-
   <header>
     <div class="container nav">
-      <a href="#" class="logo">Ремонт<span>СПб</span></a>
-      <ul class="nav-links" id="navLinks">
-        <li><a href="#services">Услуги и цены</a></li>
-        <li><a href="#steps">Как работаем</a></li>
-        <li><a href="#advantages">Преимущества</a></li>
-        <li><a href="#contacts">Контакты</a></li>
-      </ul>
-      <div class="nav-cta">
-        <a href="tel:+78120000000" class="phone-link">+7 (812) 000-00-00</a>
-        <a href="#order" class="btn btn-primary">Вызвать замерщика</a>
-        <button class="menu-btn" id="menuBtn" aria-label="Открыть меню">☰</button>
-      </div>
+      <a class="brand" href="#">Артём Усманаев</a>
+      <nav class="nav-links">
+        <a href="#impact">Кейсы</a>
+        <a href="#experience">Опыт</a>
+        <a href="#ai">AI & LLM</a>
+        <a href="#skills">Навыки</a>
+        <a href="#lifestyle">Вне работы</a>
+      </nav>
+      <a class="btn btn-primary" href="https://t.me/artem_uu" target="_blank" rel="noreferrer">Telegram</a>
     </div>
   </header>
 
   <main>
-    <section class="hero">
+    <section>
       <div class="container hero-grid">
         <div>
-          <span class="badge">Санкт-Петербург и Ленобласть</span>
-          <h1>Ремонт квартир и помещений под ключ с понятной сметой</h1>
-          <p>Берём на себя закупку материалов, черновые и чистовые работы, вывоз мусора и уборку. Работаем по договору во всех районах СПб — от новостроек до старого фонда.</p>
-          <div class="hero-actions">
-            <a href="#services" class="btn btn-primary">Смотреть цены</a>
-            <a href="#steps" class="btn btn-outline">Этапы работы</a>
+          <div class="pill">Product Manager · AI/LLM · B2B & Hardware-Software</div>
+          <h1>Запускаю продукты от гипотезы до продаж и масштабирования</h1>
+          <p class="lead">
+            8+ лет опыта в управлении продуктами: от софта и внедрения LLM-сценариев до электроники и сложных B2B-систем[span_46](start_span)[span_46](end_span)[span_47](start_span)[span_47](end_span)[span_48](start_span)[span_48](end_span)[span_49](start_span)[span_49](end_span).
+            Санкт-Петербург · Удалённо · Готов к командировкам · English C1[span_50](start_span)[span_50](end_span)[span_51](start_span)[span_51](end_span).
+          </p>
+          <div class="cta-row">
+            <a class="btn btn-primary" href="https://t.me/artem_uu" target="_blank" rel="noreferrer">Обсудить роль</a>
+            <a class="btn btn-ghost" href="mailto:artem200847@gmail.com">artem200847@gmail.com</a>
+            <a class="btn btn-ghost" href="tel:+79811936185">+7 981 193-61-85</a>
           </div>
-          <div class="hero-stats">
-            <div class="stat">
-              <strong>от 3 500 ₽/м²</strong>
-              <span>ориентировочная стоимость работ</span>
-            </div>
-            <div class="stat">
-              <strong>поэтапно</strong>
-              <span>оплата за принятые работы</span>
-            </div>
-            <div class="stat">
-              <strong>по договору</strong>
-              <span>сроки и гарантия фиксируются</span>
-            </div>
+          <div class="kpi-grid">
+            <div class="kpi"><strong>8+ лет</strong><span>в продуктах и проектах[span_52](start_span)[span_52](end_span)</span></div>
+            <div class="kpi"><strong>C1</strong><span>английский (опыт ЕС)[span_53](start_span)[span_53](end_span)</span></div>
+            <div class="kpi"><strong>0 → 1</strong><span>запуски до продаж[span_54](start_span)[span_54](end_span)[span_55](start_span)[span_55](end_span)</span></div>
           </div>
         </div>
 
-        <div class="hero-card" id="order">
-          <h2>Бесплатный расчёт и замер</h2>
-          <p>Оставьте контакты — мастер перезвонит и сориентирует по срокам и бюджету.</p>
-          <form id="leadForm">
-            <div class="form-group">
-              <label for="name">Ваше имя</label>
-              <input type="text" id="name" placeholder="Например, Алексей" required />
-            </div>
-            <div class="form-group">
-              <label for="phone">Телефон</label>
-              <input type="tel" id="phone" placeholder="+7 (999) 000-00-00" required />
-            </div>
-            <div class="form-group">
-              <label for="type">Тип объекта</label>
-              <select id="type">
-                <option value="Новостройка">Квартира в новостройке</option>
-                <option value="Вторичка / старый фонд">Вторичка / старый фонд</option>
-                <option value="Санузел / кухня">Санузел или кухня</option>
-                <option value="Коммерческое помещение">Офис / коммерция</option>
-              </select>
-            </div>
-            <button type="submit" class="btn btn-primary" style="width: 100%;">Получить расчёт</button>
-            <div class="form-note">Демо-форма: для приёма заявок подключите Telegram-бота или сервис форм.</div>
-          </form>
+        <div class="card">
+          <div class="role-meta" style="margin-bottom: 8px;">Краткий фокус для HR и CTO</div>
+          <ul class="clean">
+            <li>Перевожу бизнес-цели и сложные техтребования в дорожную карту и релизы[span_56](start_span)[span_56](end_span)[span_57](start_span)[span_57](end_span)[span_58](start_span)[span_58](end_span)[span_59](start_span)[span_59](end_span).</li>
+            <li>Интегрирую ИИ и LLM-инструменты в продуктовый портфель и внутренние процессы[span_60](start_span)[span_60](end_span)[span_61](start_span)[span_61](end_span).</li>
+            <li>Силен на стыке софта, UX, аналитики и железа[span_62](start_span)[span_62](end_span)[span_63](start_span)[span_63](end_span)[span_64](start_span)[span_64](end_span)[span_65](start_span)[span_65](end_span).</li>
+            <li>Открыт к full-time, advisory и сильным продуктовым задачам[span_66](start_span)[span_66](end_span)[span_67](start_span)[span_67](end_span)[span_68](start_span)[span_68](end_span).</li>
+          </ul>
         </div>
       </div>
     </section>
 
-    <section id="services">
+    <section id="impact">
       <div class="container">
-        <div class="section-head">
-          <h2>Основные услуги и ориентировочные цены</h2>
-          <p>Точная смета составляется после осмотра объекта и зависит от площади, состояния стен и выбранных материалов.</p>
-        </div>
-
+        <h2>Ключевые результаты</h2>
+        <p class="lead">Фокус не на процессе ради процесса, а на запуске, метриках и коммерческом эффекте.</p>
         <div class="grid-3">
           <div class="card">
-            <div>
-              <h3>Косметический ремонт</h3>
-              <div class="price">от ~3 500 ₽/м²</div>
-              <ul>
-                <li>Демонтаж старых покрытий</li>
-                <li>Подготовка и покраска стен / обои</li>
-                <li>Укладка ламината, линолеума, плинтусов</li>
-                <li>Обновление розеток и светильников</li>
-              </ul>
-            </div>
-            <a href="#order" class="btn btn-primary" style="text-align:center;">Рассчитать смету</a>
+            <div class="role-title">UX и восприятие продукта</div>
+            <p class="role-meta" style="margin-top:8px;">Пересборка гипотез, CJM и фокусировка спринтов на пользовательских сценариях[span_69](start_span)[span_69](end_span).</p>
+            <div class="impact">Оценка восприятия: -2 → 10 баллов (RiseX)[span_70](start_span)[span_70](end_span)</div>
           </div>
-
           <div class="card">
-            <div>
-              <h3>Капитальный ремонт</h3>
-              <div class="price">от ~8 500 ₽/м²</div>
-              <ul>
-                <li>Замена электрики и сантехники</li>
-                <li>Выравнивание стен, полов и потолков</li>
-                <li>Плиточные работы в санузле и кухне</li>
-                <li>Чистовая отделка и установка дверей</li>
-              </ul>
-            </div>
-            <a href="#order" class="btn btn-primary" style="text-align:center;">Рассчитать смету</a>
+            <div class="role-title">Вывод в серию и долги</div>
+            <p class="role-meta" style="margin-top:8px;">Координация R&D, вендоров, ТТ и документации по жизненному циклу[span_71](start_span)[span_71](end_span)[span_72](start_span)[span_72](end_span).</p>
+            <div class="impact">3 новых запуска + снятие долга по 2 проектам (GS Group)[span_73](start_span)[span_73](end_span)</div>
           </div>
-
           <div class="card">
-            <div>
-              <h3>Ремонт по дизайн-проекту</h3>
-              <div class="price">от ~12 000 ₽/м²</div>
-              <ul>
-                <li>Реализация по чертежам и 3D-визуализации</li>
-                <li>Сложный свет, перегородки, скрытые двери</li>
-                <li>Авторский и технический контроль</li>
-                <li>Комплектация чистовыми материалами</li>
-              </ul>
-            </div>
-            <a href="#order" class="btn btn-primary" style="text-align:center;">Рассчитать смету</a>
+            <div class="role-title">MVP → первые продажи</div>
+            <p class="role-meta" style="margin-top:8px;">Custdev, позиционирование, unit-экономика и пилотные внедрения[span_74](start_span)[span_74](end_span).</p>
+            <div class="impact">Первые продажи и новое направление (KT.Team, ProfiSketch)[span_75](start_span)[span_75](end_span)</div>
           </div>
         </div>
       </div>
     </section>
 
-    <section id="steps" class="bg-white">
+    <section id="experience">
       <div class="container">
-        <div class="section-head">
-          <h2>Как мы работаем</h2>
-          <p>Простой и прозрачный процесс без скрытых доплат.</p>
-        </div>
-        <div class="steps-grid">
-          <div class="step">
-            <span class="step-num">1</span>
-            <h3>Заявка и замер</h3>
-            <p>Выезжаем по Санкт-Петербургу и ближайшему пригороду, фиксируем объём работ.</p>
+        <h2>Опыт работы</h2>
+        <div class="grid-2">
+          <div class="card">
+            <div class="role-head">
+              <div class="role-title">ВИАР ИТ · Product Manager</div>
+              <div class="role-meta">Мар 2025 — н.в. · Full-time[span_76](start_span)[span_76](end_span)</div>
+            </div>
+            <ul class="clean">
+              <li>Ответственность за релизы, стратегию развития и внедрение ИИ/нейросетей[span_77](start_span)[span_77](end_span).</li>
+              <li>Discovery, backlog, user stories, CJM, as-is / to-be, Agile Scrum[span_78](start_span)[span_78](end_span).</li>
+              <li>Работа с разработкой, UX и проектной документацией[span_79](start_span)[span_79](end_span).</li>
+            </ul>
           </div>
-          <div class="step">
-            <span class="step-num">2</span>
-            <h3>Смета и договор</h3>
-            <p>Готовим детализированный расчёт по позициям и согласовываем график.</p>
+
+          <div class="card">
+            <div class="role-head">
+              <div class="role-title">GS Group · Product Manager</div>
+              <div class="role-meta">Мар 2023 — Фев 2025 · Full-time[span_80](start_span)[span_80](end_span)</div>
+            </div>
+            <ul class="clean">
+              <li>Продукты микроэлектроники и памяти (микропроцессоры, DDR, SSD)[span_81](start_span)[span_81](end_span).</li>
+              <li>Lean Canvas, тарифная политика, ТКП/ТТ, работа с вендорами и 1С[span_82](start_span)[span_82](end_span).</li>
+            </ul>
+            <div class="impact">3 запуска с нуля, вывод горящих проектов в серию[span_83](start_span)[span_83](end_span)</div>
           </div>
-          <div class="step">
-            <span class="step-num">3</span>
-            <h3>Работы и контроль</h3>
-            <p>Выполняем этапы с фотоотчётами, закупаем и доставляем материалы при необходимости.</p>
+
+          <div class="card">
+            <div class="role-head">
+              <div class="role-title">RiseX & KT.Team · Product Manager</div>
+              <div class="role-meta">2023 · Advisory / Part-time[span_84](start_span)[span_84](end_span)[span_85](start_span)[span_85](end_span)</div>
+            </div>
+            <ul class="clean">
+              <li>HADI-гипотезы, конкурентный анализ, CJM, запуск нового продукта[span_86](start_span)[span_86](end_span)[span_87](start_span)[span_87](end_span).</li>
+            </ul>
+            <div class="impact">Рост восприятия до 10/10 и выход на первые продажи[span_88](start_span)[span_88](end_span)[span_89](start_span)[span_89](end_span)</div>
           </div>
-          <div class="step">
-            <span class="step-num">4</span>
-            <h3>Приёмка и гарантия</h3>
-            <p>Сдаём чистый объект, подписываем акт и передаём гарантийные обязательства.</p>
+
+          <div class="card">
+            <div class="role-head">
+              <div class="role-title">ProfiSketch & Streamer Electric AG</div>
+              <div class="role-meta">2019 — 2023 · Software & International[span_90](start_span)[span_90](end_span)[span_91](start_span)[span_91](end_span)</div>
+            </div>
+            <ul class="clean">
+              <li>ProfiSketch: MVP → продажи, unit-экономика, снижение техдолга[span_92](start_span)[span_92](end_span).</li>
+              <li>Streamer Electric AG: 5 направлений, ПО/UX, работа на английском[span_93](start_span)[span_93](end_span).</li>
+            </ul>
           </div>
         </div>
       </div>
     </section>
 
-    <section id="advantages">
+    <section id="ai">
       <div class="container">
-        <div class="section-head">
-          <h2>Почему обращаются к нам</h2>
-          <p>Опыт работы с особенностями петербургского жилья.</p>
+        <h2>ИИ, LLM и саморазвитие</h2>
+        <p class="lead">
+          Активно изучаю и применяю LLM-модели и современные IT-инструменты: от структурирования требований и анализа гипотез до автоматизации рутины и быстрых прототипов.
+        </p>
+        <div class="tags" style="margin-top:20px;">
+          <span class="tag">LLM & Prompt Workflows</span>
+          <span class="tag">AI-assisted Discovery</span>
+          <span class="tag">Agile / Scrum</span>
+          <span class="tag">Unit-экономика</span>
+          <span class="tag">Git / GitHub</span>
+          <span class="tag">Figma / Adobe Illustrator</span>
+          <span class="tag">CJM & User Stories</span>
+          <span class="tag">Техническая документация</span>
         </div>
-        <div class="adv-grid">
-          <div class="adv-item">
-            <h3>Новостройки и старый фонд</h3>
-            <p>Знаем специфику ЖК СПб (в том числе приёмку и отделку с нуля) и нюансы домов исторического центра.</p>
+      </div>
+    </section>
+
+    <section id="skills">
+      <div class="container">
+        <h2>Образование и языки</h2>
+        <div class="grid-2">
+          <div class="card">
+            <div class="role-title">Образование и курсы</div>
+            <ul class="clean" style="margin-top:10px;">
+              <li>СПбПУ — магистратура и бакалавриат (электроэнергетика и электротехника)[span_94](start_span)[span_94](end_span)</li>
+              <li>Politecnico di Torino (Италия) — стажировка по гранту ЕС на английском[span_95](start_span)[span_95](end_span)</li>
+              <li>OTUS — «Менеджер продукта в ИТ» (2023)[span_96](start_span)[span_96](end_span)</li>
+            </ul>
           </div>
-          <div class="adv-item">
-            <h3>Соблюдение тишины и правил УК</h3>
-            <p>Соблюдаем городской режим шума, бережно относимся к лифтам и общим зонам подъезда.</p>
+          <div class="card">
+            <div class="role-title">Языки и условия</div>
+            <ul class="clean" style="margin-top:10px;">
+              <li>Русский — родной, Английский — C1 (свободная работа и переговоры)[span_97](start_span)[span_97](end_span)</li>
+              <li>Формат: удалённо, гибрид/офис в СПб, готовность к командировкам[span_98](start_span)[span_98](end_span)[span_99](start_span)[span_99](end_span)</li>
+            </ul>
           </div>
-          <div class="adv-item">
-            <h3>Прозрачная закупка</h3>
-            <p>Предоставляем чеки на материалы, помогаем подобрать надёжные аналоги под ваш бюджет.</p>
+        </div>
+      </div>
+    </section>
+
+    <section id="lifestyle">
+      <div class="container">
+        <h2>Спорт, дисциплина и энергия</h2>
+        <p class="lead">
+          Большой теннис, падел и тренажёрный зал помогают держать фокус, скорость принятия решений и командную динамику. Открыт к новому и постоянному росту.
+        </p>
+        <div class="grid-3">
+          <div class="card media-card">
+            <div class="media-thumb">Замените на фото с корта (теннис)[span_100](start_span)[span_100](end_span)</div>
+            <div class="media-body">
+              <div class="role-title">Большой теннис</div>
+              <div class="role-meta">Выносливость, стратегия и работа под давлением.</div>
+            </div>
           </div>
-          <div class="adv-item">
-            <h3>Фиксированные этапы</h3>
-            <p>Платите только после проверки выполненного этапа, а не всю сумму вперёд.</p>
+          <div class="card media-card">
+            <div class="media-thumb">Замените на фото с корта (падел)[span_101](start_span)[span_101](end_span)</div>
+            <div class="media-body">
+              <div class="role-title">Падел</div>
+              <div class="role-meta">Динамика, коммуникация в паре и быстрая адаптация.</div>
+            </div>
+          </div>
+          <div class="card media-card">
+            <div class="media-thumb">Замените на фото из зала[span_102](start_span)[span_102](end_span)</div>
+            <div class="media-body">
+              <div class="role-title">Тренажёрный зал</div>
+              <div class="role-meta">Системность, режим и долгосрочный прогресс.</div>
+            </div>
           </div>
         </div>
       </div>
     </section>
   </main>
 
-  <footer id="contacts">
-    <div class="container footer-grid">
-      <div>
-        <strong>РемонтСПб</strong> — ремонт квартир и помещений в Санкт-Петербурге<br />
-        <span>Ежедневно с 09:00 до 21:00</span>
-      </div>
-      <div class="footer-links">
-        <a href="tel:+79811936185">+7 (812) 000-00-00</a>
-        <a href="mailto:artem200847@gmail.com">info@example.ru</a>
-      </div>
+  <footer>
+    <div class="container" style="display:flex; justify-content:space-between; flex-wrap:wrap; gap:12px;">
+      <span>© 2026 Артём Усманаев</span>
+      <span><a href="https://t.me/artem_uu">TG: @artem_uu</a> · <a href="mailto:artem200847@gmail.com">artem200847@gmail.com</a></span>
     </div>
   </footer>
-
-  <div class="toast" id="toast">Заявка сохранена (демо). Спасибо!</div>
-
-  <script>
-    const menuBtn = document.getElementById('menuBtn');
-    const navLinks = document.getElementById('navLinks');
-    menuBtn.addEventListener('click', () => {
-      navLinks.classList.toggle('open');
-    });
-
-    navLinks.querySelectorAll('a').forEach(link => {
-      link.addEventListener('click', () => navLinks.classList.remove('open'));
-    });
-
-    const form = document.getElementById('leadForm');
-    const toast = document.getElementById('toast');
-
-    form.addEventListener('submit', (e) => {
-      e.preventDefault();
-      toast.classList.add('show');
-      form.reset();
-      setTimeout(() => toast.classList.remove('show'), 3500);
-    });
-  </script>
 </body>
 </html>
