@@ -55,7 +55,7 @@
     h2 { font-size: clamp(1.5rem, 3vw, 2.1rem); letter-spacing: -0.02em; margin-bottom: 12px; }
     .lead { color: var(--muted); font-size: 1.06rem; max-width: 680px; }
 
-    .hero-grid { display: grid; grid-template-columns: 1.35fr 0.85fr; gap: 32px; align-items: center; padding-top: 16px; }
+    .hero-grid { display: grid; grid-template-columns: 1.3fr 0.9fr; gap: 32px; align-items: start; padding-top: 16px; }
     .pill {
       display: inline-flex; align-items: center; gap: 8px;
       padding: 6px 12px; border-radius: 999px; font-size: 0.82rem;
@@ -67,6 +67,19 @@
     .card {
       background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius); padding: 24px;
     }
+    .profile-card { padding: 18px; }
+    .avatar {
+      width: 100%;
+      aspect-ratio: 4 / 3;
+      object-fit: cover;
+      object-position: center 18%;
+      border-radius: 12px;
+      border: 1px solid var(--border);
+      margin-bottom: 16px;
+      display: block;
+      background: var(--surface-2);
+    }
+
     .kpi-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; margin-top: 28px; }
     .kpi { background: var(--surface); border: 1px solid var(--border); border-radius: 12px; padding: 16px; }
     .kpi strong { display: block; font-size: 1.35rem; color: #fff; }
@@ -87,10 +100,17 @@
 
     .media-card { overflow: hidden; padding: 0; }
     .media-thumb {
-      height: 210px; background: linear-gradient(135deg, #1b2a4a, #0f172a);
-      display: flex; align-items: center; justify-content: center; color: var(--muted); font-size: 0.9rem;
+      height: 240px;
+      background: linear-gradient(135deg, #1b2a4a, #0f172a);
+      overflow: hidden;
     }
-    .media-thumb img { width: 100%; height: 100%; object-fit: cover; display: block; }
+    .media-thumb img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: center 20%;
+      display: block;
+    }
     .media-body { padding: 18px; }
 
     footer { padding: 40px 0; color: var(--muted); font-size: 0.9rem; }
@@ -138,7 +158,13 @@
           </div>
         </div>
 
-        <div class="card">
+        <div class="card profile-card">
+          <img
+            src="img/avatar.jpg"
+            alt="Артём Усманаев — Product Manager"
+            class="avatar"
+            onerror="this.style.display='none'"
+          />
           <div class="role-meta" style="margin-bottom: 10px;">Краткий фокус для HR и CTO</div>
           <ul class="clean">
             <li>Перевожу бизнес-цели и сложные техтребования в дорожную карту и релизы.</li>
@@ -277,21 +303,27 @@
         </p>
         <div class="grid-3">
           <div class="card media-card">
-            <div class="media-thumb">Фото с корта (теннис)</div>
-            <div class="media-body">
-              <div class="role-title">Большой теннис</div>
-              <div class="role-meta">Выносливость, стратегия и работа под давлением.</div>
+            <div class="media-thumb">
+              <img src="img/padel.jpg" alt="Артём Усманаев на корте по паделу" loading="lazy" onerror="this.style.display='none'" />
             </div>
-          </div>
-          <div class="card media-card">
-            <div class="media-thumb">Фото с корта (падел)</div>
             <div class="media-body">
               <div class="role-title">Падел</div>
               <div class="role-meta">Динамика, коммуникация в паре и быстрая адаптация.</div>
             </div>
           </div>
           <div class="card media-card">
-            <div class="media-thumb">Фото из зала</div>
+            <div class="media-thumb">
+              <img src="img/tennis.jpg" alt="Артём Усманаев на теннисном корте" loading="lazy" onerror="this.style.display='none'" />
+            </div>
+            <div class="media-body">
+              <div class="role-title">Большой теннис</div>
+              <div class="role-meta">Выносливость, стратегия и работа под давлением.</div>
+            </div>
+          </div>
+          <div class="card media-card">
+            <div class="media-thumb">
+              <img src="img/gym.jpg" alt="Артём Усманаев в тренажёрном зале" loading="lazy" onerror="this.style.display='none'" />
+            </div>
             <div class="media-body">
               <div class="role-title">Тренажёрный зал</div>
               <div class="role-meta">Системность, режим и долгосрочный прогресс.</div>
