@@ -1,0 +1,722 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Ремонт квартир и помещений в Санкт-Петербурге</title>
+  <meta name="description" content="Косметический, капитальный и дизайнерский ремонт квартир, комнат и коммерческих помещений в Санкт-Петербурге и Ленобласти. Фиксированная смета и договор." />
+  <style>
+    :root {
+      --bg: #f6f7f9;
+      --surface: #ffffff;
+      --text: #1b2430;
+      --muted: #5f6c7b;
+      --primary: #1f4e79;
+      --primary-hover: #163a5a;
+      --accent: #e07a2f;
+      --accent-hover: #c96922;
+      --border: #e3e8ee;
+      --radius: 14px;
+      --shadow: 0 10px 30px rgba(27, 36, 48, 0.08);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Arial, sans-serif;
+      color: var(--text);
+      background-color: var(--bg);
+      line-height: 1.6;
+    }
+
+    .container {
+      width: 100%;
+      max-width: 1140px;
+      margin: 0 auto;
+      padding: 0 20px;
+    }
+
+    /* Header */
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      background: rgba(255, 255, 255, 0.94);
+      backdrop-filter: blur(8px);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .nav {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      height: 70px;
+      gap: 20px;
+    }
+
+    .logo {
+      font-weight: 800;
+      font-size: 1.2rem;
+      color: var(--primary);
+      text-decoration: none;
+      letter-spacing: -0.02em;
+    }
+
+    .logo span {
+      color: var(--accent);
+    }
+
+    .nav-links {
+      display: flex;
+      gap: 24px;
+      list-style: none;
+    }
+
+    .nav-links a {
+      text-decoration: none;
+      color: var(--text);
+      font-weight: 500;
+      font-size: 0.95rem;
+      transition: color 0.2s;
+    }
+
+    .nav-links a:hover {
+      color: var(--primary);
+    }
+
+    .nav-cta {
+      display: inline-flex;
+      align-items: center;
+      gap: 14px;
+    }
+
+    .phone-link {
+      font-weight: 700;
+      color: var(--text);
+      text-decoration: none;
+      white-space: nowrap;
+    }
+
+    .menu-btn {
+      display: none;
+      background: none;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 8px 12px;
+      font-size: 1.1rem;
+      cursor: pointer;
+    }
+
+    /* Buttons */
+    .btn {
+      display: inline-block;
+      padding: 13px 24px;
+      border-radius: 10px;
+      font-weight: 600;
+      font-size: 0.95rem;
+      text-decoration: none;
+      border: none;
+      cursor: pointer;
+      transition: background 0.2s, transform 0.1s;
+    }
+
+    .btn:active {
+      transform: translateY(1px);
+    }
+
+    .btn-primary {
+      background: var(--accent);
+      color: #fff;
+    }
+
+    .btn-primary:hover {
+      background: var(--accent-hover);
+    }
+
+    .btn-outline {
+      background: transparent;
+      color: #fff;
+      border: 1px solid rgba(255, 255, 255, 0.5);
+    }
+
+    .btn-outline:hover {
+      background: rgba(255, 255, 255, 0.12);
+    }
+
+    /* Hero */
+    .hero {
+      background: linear-gradient(135deg, #163a5a 0%, #1f4e79 60%, #2a6394 100%);
+      color: #fff;
+      padding: 80px 0;
+    }
+
+    .hero-grid {
+      display: grid;
+      grid-template-columns: 1.2fr 0.8fr;
+      gap: 40px;
+      align-items: center;
+    }
+
+    .badge {
+      display: inline-block;
+      background: rgba(255, 255, 255, 0.14);
+      padding: 6px 14px;
+      border-radius: 999px;
+      font-size: 0.85rem;
+      margin-bottom: 18px;
+    }
+
+    .hero h1 {
+      font-size: 2.6rem;
+      line-height: 1.15;
+      margin-bottom: 18px;
+      letter-spacing: -0.02em;
+    }
+
+    .hero p {
+      font-size: 1.1rem;
+      color: rgba(255, 255, 255, 0.88);
+      margin-bottom: 28px;
+      max-width: 560px;
+    }
+
+    .hero-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 14px;
+      margin-bottom: 32px;
+    }
+
+    .hero-stats {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 28px;
+      border-top: 1px solid rgba(255, 255, 255, 0.18);
+      padding-top: 22px;
+    }
+
+    .stat strong {
+      display: block;
+      font-size: 1.4rem;
+    }
+
+    .stat span {
+      font-size: 0.88rem;
+      color: rgba(255, 255, 255, 0.8);
+    }
+
+    .hero-card {
+      background: var(--surface);
+      color: var(--text);
+      padding: 28px;
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+    }
+
+    .hero-card h2 {
+      font-size: 1.35rem;
+      margin-bottom: 8px;
+    }
+
+    .hero-card p {
+      color: var(--muted);
+      font-size: 0.92rem;
+      margin-bottom: 18px;
+    }
+
+    .form-group {
+      margin-bottom: 14px;
+    }
+
+    .form-group label {
+      display: block;
+      font-size: 0.85rem;
+      font-weight: 600;
+      margin-bottom: 6px;
+    }
+
+    .form-group input,
+    .form-group select {
+      width: 100%;
+      padding: 12px 14px;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      font-size: 0.95rem;
+      font-family: inherit;
+      background: #fafbfc;
+    }
+
+    .form-group input:focus,
+    .form-group select:focus {
+      outline: none;
+      border-color: var(--primary);
+      background: #fff;
+    }
+
+    .form-note {
+      margin-top: 10px;
+      font-size: 0.78rem;
+      color: var(--muted);
+      text-align: center;
+    }
+
+    /* Sections */
+    section {
+      padding: 72px 0;
+    }
+
+    .section-head {
+      text-align: center;
+      max-width: 640px;
+      margin: 0 auto 44px;
+    }
+
+    .section-head h2 {
+      font-size: 2rem;
+      margin-bottom: 10px;
+      letter-spacing: -0.015em;
+    }
+
+    .section-head p {
+      color: var(--muted);
+    }
+
+    /* Services */
+    .grid-3 {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 24px;
+    }
+
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 28px;
+      box-shadow: 0 4px 16px rgba(27, 36, 48, 0.04);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+
+    .card h3 {
+      font-size: 1.25rem;
+      margin-bottom: 10px;
+    }
+
+    .price {
+      font-size: 1.35rem;
+      font-weight: 800;
+      color: var(--primary);
+      margin-bottom: 14px;
+    }
+
+    .card ul {
+      list-style: none;
+      margin-bottom: 20px;
+      color: var(--muted);
+      font-size: 0.94rem;
+    }
+
+    .card ul li {
+      margin-bottom: 8px;
+      padding-left: 18px;
+      position: relative;
+    }
+
+    .card ul li::before {
+      content: "✓";
+      position: absolute;
+      left: 0;
+      color: var(--accent);
+      font-weight: 700;
+    }
+
+    /* Steps */
+    .bg-white {
+      background: var(--surface);
+      border-top: 1px solid var(--border);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .steps-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 20px;
+    }
+
+    .step {
+      padding: 22px;
+      border-radius: var(--radius);
+      background: var(--bg);
+      border: 1px solid var(--border);
+    }
+
+    .step-num {
+      width: 34px;
+      height: 34px;
+      border-radius: 50%;
+      background: var(--primary);
+      color: #fff;
+      font-weight: 700;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      margin-bottom: 12px;
+    }
+
+    .step h3 {
+      font-size: 1.05rem;
+      margin-bottom: 6px;
+    }
+
+    .step p {
+      font-size: 0.9rem;
+      color: var(--muted);
+    }
+
+    /* Districts / Advantages */
+    .adv-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 20px;
+    }
+
+    .adv-item {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 22px 24px;
+    }
+
+    .adv-item h3 {
+      font-size: 1.1rem;
+      margin-bottom: 6px;
+      color: var(--primary);
+    }
+
+    .adv-item p {
+      font-size: 0.93rem;
+      color: var(--muted);
+    }
+
+    /* Footer */
+    footer {
+      background: #141c26;
+      color: #c5d0dc;
+      padding: 40px 0;
+      font-size: 0.92rem;
+    }
+
+    .footer-grid {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 20px;
+    }
+
+    .footer-links a {
+      color: #fff;
+      text-decoration: none;
+      margin-left: 18px;
+    }
+
+    /* Toast */
+    .toast {
+      position: fixed;
+      bottom: 24px;
+      right: 24px;
+      background: #1b2430;
+      color: #fff;
+      padding: 14px 20px;
+      border-radius: 12px;
+      box-shadow: var(--shadow);
+      opacity: 0;
+      pointer-events: none;
+      transform: translateY(12px);
+      transition: all 0.25s ease;
+      z-index: 200;
+    }
+
+    .toast.show {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* Responsive */
+    @media (max-width: 960px) {
+      .hero-grid {
+        grid-template-columns: 1fr;
+      }
+      .grid-3 {
+        grid-template-columns: 1fr;
+      }
+      .steps-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+      .adv-grid {
+        grid-template-columns: 1fr;
+      }
+      .hero h1 {
+        font-size: 2.1rem;
+      }
+    }
+
+    @media (max-width: 720px) {
+      .nav-links,
+      .phone-link {
+        display: none;
+      }
+      .menu-btn {
+        display: inline-block;
+      }
+      .nav-links.open {
+        display: flex;
+        flex-direction: column;
+        position: absolute;
+        top: 70px;
+        left: 0;
+        right: 0;
+        background: #fff;
+        padding: 18px 20px;
+        border-bottom: 1px solid var(--border);
+      }
+      .steps-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <header>
+    <div class="container nav">
+      <a href="#" class="logo">Ремонт<span>СПб</span></a>
+      <ul class="nav-links" id="navLinks">
+        <li><a href="#services">Услуги и цены</a></li>
+        <li><a href="#steps">Как работаем</a></li>
+        <li><a href="#advantages">Преимущества</a></li>
+        <li><a href="#contacts">Контакты</a></li>
+      </ul>
+      <div class="nav-cta">
+        <a href="tel:+78120000000" class="phone-link">+7 (812) 000-00-00</a>
+        <a href="#order" class="btn btn-primary">Вызвать замерщика</a>
+        <button class="menu-btn" id="menuBtn" aria-label="Открыть меню">☰</button>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero">
+      <div class="container hero-grid">
+        <div>
+          <span class="badge">Санкт-Петербург и Ленобласть</span>
+          <h1>Ремонт квартир и помещений под ключ с понятной сметой</h1>
+          <p>Берём на себя закупку материалов, черновые и чистовые работы, вывоз мусора и уборку. Работаем по договору во всех районах СПб — от новостроек до старого фонда.</p>
+          <div class="hero-actions">
+            <a href="#services" class="btn btn-primary">Смотреть цены</a>
+            <a href="#steps" class="btn btn-outline">Этапы работы</a>
+          </div>
+          <div class="hero-stats">
+            <div class="stat">
+              <strong>от 3 500 ₽/м²</strong>
+              <span>ориентировочная стоимость работ</span>
+            </div>
+            <div class="stat">
+              <strong>поэтапно</strong>
+              <span>оплата за принятые работы</span>
+            </div>
+            <div class="stat">
+              <strong>по договору</strong>
+              <span>сроки и гарантия фиксируются</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="hero-card" id="order">
+          <h2>Бесплатный расчёт и замер</h2>
+          <p>Оставьте контакты — мастер перезвонит и сориентирует по срокам и бюджету.</p>
+          <form id="leadForm">
+            <div class="form-group">
+              <label for="name">Ваше имя</label>
+              <input type="text" id="name" placeholder="Например, Алексей" required />
+            </div>
+            <div class="form-group">
+              <label for="phone">Телефон</label>
+              <input type="tel" id="phone" placeholder="+7 (999) 000-00-00" required />
+            </div>
+            <div class="form-group">
+              <label for="type">Тип объекта</label>
+              <select id="type">
+                <option value="Новостройка">Квартира в новостройке</option>
+                <option value="Вторичка / старый фонд">Вторичка / старый фонд</option>
+                <option value="Санузел / кухня">Санузел или кухня</option>
+                <option value="Коммерческое помещение">Офис / коммерция</option>
+              </select>
+            </div>
+            <button type="submit" class="btn btn-primary" style="width: 100%;">Получить расчёт</button>
+            <div class="form-note">Демо-форма: для приёма заявок подключите Telegram-бота или сервис форм.</div>
+          </form>
+        </div>
+      </div>
+    </section>
+
+    <section id="services">
+      <div class="container">
+        <div class="section-head">
+          <h2>Основные услуги и ориентировочные цены</h2>
+          <p>Точная смета составляется после осмотра объекта и зависит от площади, состояния стен и выбранных материалов.</p>
+        </div>
+
+        <div class="grid-3">
+          <div class="card">
+            <div>
+              <h3>Косметический ремонт</h3>
+              <div class="price">от ~3 500 ₽/м²</div>
+              <ul>
+                <li>Демонтаж старых покрытий</li>
+                <li>Подготовка и покраска стен / обои</li>
+                <li>Укладка ламината, линолеума, плинтусов</li>
+                <li>Обновление розеток и светильников</li>
+              </ul>
+            </div>
+            <a href="#order" class="btn btn-primary" style="text-align:center;">Рассчитать смету</a>
+          </div>
+
+          <div class="card">
+            <div>
+              <h3>Капитальный ремонт</h3>
+              <div class="price">от ~8 500 ₽/м²</div>
+              <ul>
+                <li>Замена электрики и сантехники</li>
+                <li>Выравнивание стен, полов и потолков</li>
+                <li>Плиточные работы в санузле и кухне</li>
+                <li>Чистовая отделка и установка дверей</li>
+              </ul>
+            </div>
+            <a href="#order" class="btn btn-primary" style="text-align:center;">Рассчитать смету</a>
+          </div>
+
+          <div class="card">
+            <div>
+              <h3>Ремонт по дизайн-проекту</h3>
+              <div class="price">от ~12 000 ₽/м²</div>
+              <ul>
+                <li>Реализация по чертежам и 3D-визуализации</li>
+                <li>Сложный свет, перегородки, скрытые двери</li>
+                <li>Авторский и технический контроль</li>
+                <li>Комплектация чистовыми материалами</li>
+              </ul>
+            </div>
+            <a href="#order" class="btn btn-primary" style="text-align:center;">Рассчитать смету</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="steps" class="bg-white">
+      <div class="container">
+        <div class="section-head">
+          <h2>Как мы работаем</h2>
+          <p>Простой и прозрачный процесс без скрытых доплат.</p>
+        </div>
+        <div class="steps-grid">
+          <div class="step">
+            <span class="step-num">1</span>
+            <h3>Заявка и замер</h3>
+            <p>Выезжаем по Санкт-Петербургу и ближайшему пригороду, фиксируем объём работ.</p>
+          </div>
+          <div class="step">
+            <span class="step-num">2</span>
+            <h3>Смета и договор</h3>
+            <p>Готовим детализированный расчёт по позициям и согласовываем график.</p>
+          </div>
+          <div class="step">
+            <span class="step-num">3</span>
+            <h3>Работы и контроль</h3>
+            <p>Выполняем этапы с фотоотчётами, закупаем и доставляем материалы при необходимости.</p>
+          </div>
+          <div class="step">
+            <span class="step-num">4</span>
+            <h3>Приёмка и гарантия</h3>
+            <p>Сдаём чистый объект, подписываем акт и передаём гарантийные обязательства.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="advantages">
+      <div class="container">
+        <div class="section-head">
+          <h2>Почему обращаются к нам</h2>
+          <p>Опыт работы с особенностями петербургского жилья.</p>
+        </div>
+        <div class="adv-grid">
+          <div class="adv-item">
+            <h3>Новостройки и старый фонд</h3>
+            <p>Знаем специфику ЖК СПб (в том числе приёмку и отделку с нуля) и нюансы домов исторического центра.</p>
+          </div>
+          <div class="adv-item">
+            <h3>Соблюдение тишины и правил УК</h3>
+            <p>Соблюдаем городской режим шума, бережно относимся к лифтам и общим зонам подъезда.</p>
+          </div>
+          <div class="adv-item">
+            <h3>Прозрачная закупка</h3>
+            <p>Предоставляем чеки на материалы, помогаем подобрать надёжные аналоги под ваш бюджет.</p>
+          </div>
+          <div class="adv-item">
+            <h3>Фиксированные этапы</h3>
+            <p>Платите только после проверки выполненного этапа, а не всю сумму вперёд.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer id="contacts">
+    <div class="container footer-grid">
+      <div>
+        <strong>РемонтСПб</strong> — ремонт квартир и помещений в Санкт-Петербурге<br />
+        <span>Ежедневно с 09:00 до 21:00</span>
+      </div>
+      <div class="footer-links">
+        <a href="tel:+78120000000">+7 (812) 000-00-00</a>
+        <a href="mailto:info@example.ru">info@example.ru</a>
+      </div>
+    </div>
+  </footer>
+
+  <div class="toast" id="toast">Заявка сохранена (демо). Спасибо!</div>
+
+  <script>
+    const menuBtn = document.getElementById('menuBtn');
+    const navLinks = document.getElementById('navLinks');
+    menuBtn.addEventListener('click', () => {
+      navLinks.classList.toggle('open');
+    });
+
+    navLinks.querySelectorAll('a').forEach(link => {
+      link.addEventListener('click', () => navLinks.classList.remove('open'));
+    });
+
+    const form = document.getElementById('leadForm');
+    const toast = document.getElementById('toast');
+
+    form.addEventListener('submit', (e) => {
+      e.preventDefault();
+      toast.classList.add('show');
+      form.reset();
+      setTimeout(() => toast.classList.remove('show'), 3500);
+    });
+  </script>
+</body>
+</html>
